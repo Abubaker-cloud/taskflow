@@ -55,17 +55,24 @@ def create_task():
     if not isinstance(title, str) or not title.strip():
         return jsonify({"error": "Title is required"}), 400
 
+    priority = data.get("priority", "medium")
+
+    if priority not in ["low", "medium", "high"]:
+        return jsonify({
+            "error": "Priority must be low, medium, or high"
+        }), 400
+
     task = Task(
         title=title.strip(),
         description=data.get("description"),
-        completed=False
+        completed=False,
+        priority=priority
     )
 
     db.session.add(task)
     db.session.commit()
 
     return jsonify(task.to_dict()), 201
-
 
 # Update a task
 @main.route("/api/tasks/<int:task_id>", methods=["PUT"])
@@ -92,6 +99,14 @@ def update_task(task_id):
         if not isinstance(data["completed"], bool):
             return jsonify({"error": "Completed must be true or false"}), 400
         task.completed = data["completed"]
+
+    if "priority" in data:
+        if data["priority"] not in ["low", "medium", "high"]:
+            return jsonify({
+                "error": "Priority must be low, medium, or high"
+            }), 400
+
+        task.priority = data["priority"]
 
     db.session.commit()
 

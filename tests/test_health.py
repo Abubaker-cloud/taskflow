@@ -1,7 +1,7 @@
+
 import pytest
 
 from app import create_app, db
-from app.models import Task
 
 
 @pytest.fixture
@@ -11,9 +11,14 @@ def client():
         "SQLALCHEMY_DATABASE_URI": "sqlite://",
     })
 
+    # Create database tables before running tests
+    with app.app_context():
+        db.create_all()
+
     with app.test_client() as client:
         yield client
 
+    # Clean up after tests
     with app.app_context():
         db.session.remove()
         db.drop_all()
@@ -106,6 +111,66 @@ def test_delete_task(client):
 def test_create_task_without_title(client):
     response = client.post("/api/tasks", json={
         "description": "Missing title"
+    })
+
+    assert response.status_code == 400
+
+
+def test_create_task_with_priority(client):
+    response = client.post("/api/tasks", json={
+        "title": "Deploy TaskFlow",
+        "priority": "high"
+    })
+
+    assert response.status_code == 201
+
+    data = response.get_json()
+    assert data["priority"] == "high"
+
+
+def test_create_task_default_priority(client):
+    response = client.post("/api/tasks", json={
+        "title": "Default Priority Task"
+    })
+
+    assert response.status_code == 201
+    assert response.get_json()["priority"] == "medium"
+
+
+def test_create_task_invalid_priority(client):
+    response = client.post("/api/tasks", json={
+        "title": "Invalid Task",
+        "priority": "urgent"
+    })
+
+    assert response.status_code == 400
+
+
+def test_update_task_priority(client):
+    create_response = client.post("/api/tasks", json={
+        "title": "Update Priority Task",
+        "priority": "high"
+    })
+
+    task_id = create_response.get_json()["id"]
+
+    response = client.put(f"/api/tasks/{task_id}", json={
+        "priority": "low"
+    })
+
+    assert response.status_code == 200
+    assert response.get_json()["priority"] == "low"
+
+
+def test_update_task_invalid_priority(client):
+    create_response = client.post("/api/tasks", json={
+        "title": "Invalid Update Task"
+    })
+
+    task_id = create_response.get_json()["id"]
+
+    response = client.put(f"/api/tasks/{task_id}", json={
+        "priority": "urgent"
     })
 
     assert response.status_code == 400

@@ -23,11 +23,18 @@ class Task(db.Model):
         nullable=False
     )
 
+    priority = db.Column(
+        db.String(20),
+        default="medium",
+        nullable=False
+    )
+
     def to_dict(self):
 
         return {
             "id": self.id,
             "title": self.title,
             "description": self.description,
-            "completed": self.completed
+            "completed": self.completed,
+            "priority": self.priority
         }
