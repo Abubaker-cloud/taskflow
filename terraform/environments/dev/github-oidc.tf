@@ -31,7 +31,7 @@ resource "aws_iam_role" "github_actions" {
         Condition = {
           StringEquals = {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-            "token.actions.githubusercontent.com:sub" = "repo:Abubaker-cloud/taskflow:ref:refs/heads/main"
+            "token.actions.githubusercontent.com:sub" = "repo:Abubaker-cloud@281370391/taskflow@1496420234:ref:refs/heads/main"
           }
         }
       }
