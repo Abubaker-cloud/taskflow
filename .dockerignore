@@ -8,3 +8,13 @@ __pycache__/
 instance/
 tests/
 *.dump
+# Infrastructure and deployment files
+terraform/
+monitoring/
+k8s/
+.github/
+
+# Terraform state and plans
+*.tfstate
+*.tfstate.*
+*.tfplan
