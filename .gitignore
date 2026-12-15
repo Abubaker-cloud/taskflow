@@ -6,3 +6,8 @@ __pycache__/
 instance/
 *.db
 *.dump
+# Kubernetes secrets
+k8s/**/secret.yaml
+
+# Local backups
+taskflow/backup-postgres/
