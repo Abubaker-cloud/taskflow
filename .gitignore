@@ -11,3 +11,12 @@ k8s/**/secret.yaml
 
 # Local backups
 taskflow/backup-postgres/
+
+# Terraform local files
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
