@@ -14,8 +14,8 @@ permissions:
   contents: read
 
 jobs:
-  test:
-    name: Run Flask Tests
+  test-and-build:
+    name: Test and Build Docker Image
     runs-on: ubuntu-latest
 
     steps:
@@ -34,3 +34,7 @@ jobs:
 
       - name: Run tests
         run: pytest -v
+
+      - name: Build Docker image
+        run: |
+          docker build -t taskflow:${{ github.sha }} .
