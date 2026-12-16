@@ -1,3 +1,5 @@
+import os
+
 from flask import Blueprint, jsonify, request
 from app import db
 from app.models import Task
@@ -5,15 +7,18 @@ from app.models import Task
 main = Blueprint("main", __name__)
 
 
+# Health Check
 @main.route("/health", methods=["GET"])
 def health():
     return jsonify({
         "status": "healthy",
         "application": "TaskFlow",
-        "version": "1.0.0"
+        "version": "1.0.0",
+        "hostname": os.getenv("HOSTNAME", "unknown")
     }), 200
 
 
+# Home
 @main.route("/", methods=["GET"])
 def home():
     return jsonify({
@@ -73,6 +78,7 @@ def create_task():
     db.session.commit()
 
     return jsonify(task.to_dict()), 201
+
 
 # Update a task
 @main.route("/api/tasks/<int:task_id>", methods=["PUT"])

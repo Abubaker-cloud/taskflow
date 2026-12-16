@@ -1,8 +1,8 @@
 replicaCount: 2
 
 image:
-  repository: ghcr.io/abubaker-cloud/taskflow
-  tag: latest
+  repository: 464097497854.dkr.ecr.us-east-1.amazonaws.com/taskflow-dev
+  tag: health-v2
   pullPolicy: IfNotPresent
 
 service:
